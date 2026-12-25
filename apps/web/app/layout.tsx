@@ -16,6 +16,11 @@ export const metadata: Metadata = {
   title: "OmniPDF — Free Client-Side PDF Tools",
   description:
     "Compress, split, convert images to PDF, and edit PDFs directly in your browser. Zero upload — your files never leave your device.",
+  icons: {
+    icon: [{ url: "/favicon.png", type: "image/png" }],
+    shortcut: "/favicon.png",
+    apple: "/favicon.png",
+  },
 };
 
 export default function RootLayout({
@@ -28,7 +33,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+      <body className="min-h-full flex flex-col bg-[#f5f5fa] text-[#16161a]">
         {children}
       </body>
     </html>

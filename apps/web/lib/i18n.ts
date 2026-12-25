@@ -6,6 +6,13 @@ export type Locale = (typeof SUPPORTED_LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = "en";
 export const LOCALE_STORAGE_KEY = "omnipdf.locale";
 
+export const TOOL_SLUGS = {
+  split: {
+    en: "split-pdf",
+    vi: "cat-pdf",
+  },
+} as const;
+
 export type Dictionary = typeof en;
 
 type PartialRecord<T> = {
@@ -59,4 +66,40 @@ export function getAlternateLocale(locale: Locale): Locale {
 
 export function getDictionary(locale: Locale): Dictionary {
   return dictionaries[locale] ?? dictionaries[DEFAULT_LOCALE];
+}
+
+export function getSplitToolPath(locale: Locale): string {
+  return `/${locale}/${TOOL_SLUGS.split[locale]}`;
+}
+
+export function isSplitToolSlug(locale: Locale, slug: string): boolean {
+  return TOOL_SLUGS.split[locale] === slug;
+}
+
+export function getLocalizedPath(pathname: string, targetLocale: Locale): string {
+  const segments = pathname.split("/").filter(Boolean);
+  const currentLocale = segments[0];
+  const toolSlug = segments[1];
+
+  if (
+    currentLocale &&
+    isValidLocale(currentLocale) &&
+    toolSlug &&
+    isSplitToolSlug(currentLocale, toolSlug)
+  ) {
+    return getSplitToolPath(targetLocale);
+  }
+
+  return `/${targetLocale}`;
+}
+
+export function formatMessage(
+  template: string,
+  values: Record<string, string | number>,
+): string {
+  let result = template;
+  for (const [key, value] of Object.entries(values)) {
+    result = result.replaceAll(`{${key}}`, String(value));
+  }
+  return result;
 }

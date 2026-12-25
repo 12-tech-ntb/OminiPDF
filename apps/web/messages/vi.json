@@ -18,10 +18,19 @@
     "primaryLabel": "Điều hướng chính"
   },
   "home": {
-    "heroTitle": "Công cụ PDF miễn phí — Tệp không rời khỏi máy bạn",
-    "heroSubtitle": "Toàn bộ xử lý diễn ra trực tiếp trong trình duyệt bằng WebAssembly và Web Worker. Không đăng ký, không watermark, không gửi tệp qua mạng.",
+    "heroTitle": "Tất cả công cụ bạn cần để làm việc với tệp PDF ở cùng một nơi",
+    "heroSubtitle": "Miễn phí, tức thì và xử lý 100% ngay trên trình duyệt của bạn. Không tải tệp lên máy chủ — dữ liệu không bao giờ rời khỏi thiết bị.",
+    "openTool": "Mở công cụ",
     "comingSoon": "Sắp ra mắt",
-    "coreReady": "Đã xong lõi xử lý",
+    "coreReady": "Sẵn sàng",
+    "categories": {
+      "filterAriaLabel": "Lọc công cụ PDF theo danh mục",
+      "all": "Tất cả",
+      "optimize": "Tối ưu hóa",
+      "organize": "Sắp xếp PDF",
+      "convert": "Chuyển đổi",
+      "edit": "Chỉnh sửa"
+    },
     "tools": {
       "compress": {
         "title": "Nén PDF",
@@ -33,7 +42,7 @@
         "title": "Cắt / Tách PDF",
         "description": "Trích xuất khoảng trang như \"1-3, 5\" hoặc tách từng trang ra tệp ZIP.",
         "slug": "cat-pdf",
-        "status": "Đã xong lõi xử lý"
+        "status": "Sẵn sàng"
       },
       "imagesToPdf": {
         "title": "Ảnh sang PDF",
@@ -62,6 +71,150 @@
     "OUT_OF_MEMORY": "Không đủ bộ nhớ để hoàn tất thao tác. Hãy giảm kích thước tệp hoặc chia nhỏ thành nhiều phần.",
     "CANCELLED": "Thao tác đã bị hủy.",
     "INVALID_PAGE_RANGE": "Khoảng trang không hợp lệ. Hãy nhập số hoặc khoảng như \"1-3, 5\" trong tổng số trang.",
-    "NO_PAGES_SELECTED": "Chưa chọn trang nào. Vui lòng nhập khoảng trang hoặc chọn ít nhất 1 trang."
+    "NO_PAGES_SELECTED": "Chưa chọn trang nào. Vui lòng nhập khoảng trang hoặc chọn ít nhất 1 trang.",
+    "UNKNOWN": "Đã xảy ra lỗi khi xử lý tệp PDF. Vui lòng thử tệp khác."
+  },
+  "splitPage": {
+    "metadata": {
+      "title": "Cắt / Tách trang PDF miễn phí — Xuất PDF & ZIP | OmniPDF",
+      "description": "Cắt và tách trang PDF trực tiếp trên trình duyệt. Hỗ trợ cú pháp khoảng trang 1-3, 5 và tách từng trang ra ZIP. 100% riêng tư, không tải lên máy chủ."
+    },
+    "breadcrumbHome": "Trang chủ",
+    "heading": "Cắt / Tách trang PDF",
+    "subheading": "Chọn trang trực quan trên lưới xem trước hoặc nhập khoảng trang như \"1-3, 5\". Xuất thành 1 tệp PDF hoặc tách nhiều tệp vào ZIP ngay trên máy bạn.",
+    "privacyBadge": "Tệp không rời khỏi thiết bị",
+    "dropzone": {
+      "title": "Kéo và thả tệp PDF vào đây",
+      "subtitle": "hoặc chọn tệp từ thiết bị của bạn. Mọi xử lý diễn ra cục bộ trong trình duyệt.",
+      "button": "Chọn tệp PDF",
+      "hint": "Hỗ trợ tệp .pdf. Tệp không bao giờ được gửi qua mạng.",
+      "dragging": "Thả tệp để mở PDF",
+      "changeFile": "Chọn tệp khác"
+    },
+    "loading": {
+      "title": "Đang đọc cấu trúc tệp PDF...",
+      "subtitle": "Đang chuẩn bị xem trước trang ngay trên trình duyệt."
+    },
+    "fileBar": {
+      "pages": "{count} trang",
+      "fileSize": "Dung lượng: {size}",
+      "selectedCount": "Đã chọn {count}"
+    },
+    "quickSelect": {
+      "label": "Chọn nhanh",
+      "all": "Tất cả",
+      "clear": "Bỏ chọn",
+      "even": "Trang chẵn",
+      "odd": "Trang lẻ"
+    },
+    "modes": {
+      "label": "Chế độ xuất",
+      "extract": {
+        "title": "Trích gộp vào 1 PDF",
+        "description": "Gộp các trang đã chọn vào một tệp PDF duy nhất."
+      },
+      "eachPage": {
+        "title": "Tách từng trang ra ZIP",
+        "description": "Tạo page-001.pdf, page-002.pdf… đóng gói trong tệp ZIP."
+      },
+      "perRange": {
+        "title": "Mỗi khoảng thành 1 PDF (ZIP)",
+        "description": "Ví dụ: \"1-3, 5\" sinh ra 2 tệp PDF trong ZIP."
+      }
+    },
+    "rangeInput": {
+      "label": "Khoảng trang",
+      "placeholder": "1-3, 5",
+      "helper": "Phân tách số trang hoặc khoảng bằng dấu phẩy (VD: 1-3, 5). Trang trùng lặp được loại bỏ và sắp xếp tăng dần.",
+      "previewPdf": "Sẽ xuất {count} trang vào 1 tệp PDF.",
+      "previewZip": "Sẽ tạo {count} tệp PDF trong tệp ZIP.",
+      "eachPageNote": "Toàn bộ {count} trang sẽ được tách thành các tệp PDF riêng trong tệp ZIP."
+    },
+    "warnings": {
+      "largePageSplit": "Tệp PDF này có {count} trang (vượt 500 trang). Việc tách từng trang ra ZIP có thể tốn nhiều RAM.",
+      "largePageSplitConfirm": "Tôi hiểu và muốn tiếp tục tách tất cả trang ra ZIP",
+      "largeFileSize": "Dung lượng tệp là {size} (vượt ngưỡng khuyến nghị {threshold} cho thiết bị này). Quá trình xử lý có thể chậm hoặc thiếu bộ nhớ."
+    },
+    "actions": {
+      "splitButton": "Tách PDF",
+      "splitting": "Đang tách...",
+      "cancel": "Hủy",
+      "downloadPdf": "Tải xuống PDF",
+      "downloadZip": "Tải xuống ZIP",
+      "adjustRanges": "Chọn lại trang",
+      "splitAnother": "Làm tệp khác",
+      "retry": "Chọn tệp khác"
+    },
+    "progress": {
+      "title": "Đang tách PDF cục bộ...",
+      "preparing": "Đang khởi tạo luồng xử lý...",
+      "processing": "Đang xử lý {done} / {total}",
+      "packagingZip": "Đang đóng gói tệp ZIP..."
+    },
+    "result": {
+      "title": "Tách PDF hoàn tất",
+      "subtitle": "Tệp kết quả đã sẵn sàng để tải xuống ngay lập tức. Tệp gốc không bị thay đổi.",
+      "originalSize": "Dung lượng gốc",
+      "outputSize": "Dung lượng kết quả",
+      "pagesExported": "Số trang xuất",
+      "filesInZip": "Số tệp trong ZIP",
+      "outputFormat": "Định dạng"
+    },
+    "donate": {
+      "heading": "Thấy OmniPDF hữu ích?",
+      "description": "Ủng hộ tác giả duy trì công cụ miễn phí. Tính năng tải xuống không bao giờ bị chặn.",
+      "momoQr": "Momo / QR",
+      "buyMeACoffee": "Buy Me a Coffee",
+      "paypal": "PayPal",
+      "placeholderNotice": "Liên kết Donate có thể cấu hình qua biến môi trường trước khi triển khai."
+    },
+    "ad": {
+      "label": "Quảng cáo",
+      "placeholder": "Khung giữ chỗ quảng cáo (728 × 90) — đặt tách xa nút thao tác và màn hình xử lý."
+    },
+    "thumbnails": {
+      "pageLabel": "Trang {n}",
+      "selected": "Đã chọn",
+      "loading": "Đang tải",
+      "renderError": "Không xem trước được",
+      "gridAriaLabel": "Lưới ảnh thu nhỏ các trang PDF",
+      "allIncludedBadge": "Sẽ xuất"
+    },
+    "seo": {
+      "howToTitle": "Cách cắt / tách trang PDF ngay trên trình duyệt",
+      "steps": [
+        {
+          "title": "Mở tệp PDF cục bộ",
+          "description": "Kéo-thả hoặc chọn tệp PDF từ máy. Dữ liệu chỉ được đọc trực tiếp trong bộ nhớ trình duyệt."
+        },
+        {
+          "title": "Chọn trang và chế độ tách",
+          "description": "Bấm chọn ảnh thu nhỏ, dùng nút chọn nhanh (Tất cả, Chẵn, Lẻ) hoặc nhập khoảng trang như \"1-3, 5\". Hai cách luôn đồng bộ."
+        },
+        {
+          "title": "Tải PDF hoặc ZIP tức thì",
+          "description": "Web Worker chạy nền sẽ tách trang và trả nút tải xuống ngay khi hoàn tất, không tạo độ trễ chờ."
+        }
+      ],
+      "faqTitle": "Câu hỏi thường gặp",
+      "faqs": [
+        {
+          "question": "Tệp PDF của tôi có bị tải lên máy chủ không?",
+          "answer": "Không. OmniPDF xử lý 100% client-side ngay trong trình duyệt bằng Web Worker. Nội dung tệp, tên tệp và ảnh xem trước không bao giờ rời khỏi thiết bị của bạn."
+        },
+        {
+          "question": "Hỗ trợ cú pháp khoảng trang nào?",
+          "answer": "Nhập số trang đơn hoặc khoảng trang cách nhau bằng dấu phẩy, ví dụ \"1-3, 5\". Trang trùng lặp hoặc chồng chéo sẽ tự động được loại bỏ và sắp xếp tăng dần ở chế độ gộp."
+        },
+        {
+          "question": "Có thể tách lẻ từng trang thành nhiều tệp PDF không?",
+          "answer": "Có. Chọn chế độ \"Tách từng trang ra ZIP\" để tạo page-001.pdf, page-002.pdf… đóng gói trong tệp ZIP chế độ STORE cho tốc độ nhanh."
+        },
+        {
+          "question": "Tệp PDF 300+ trang có bị đơ khi cuộn không?",
+          "answer": "Lưới ảnh thu nhỏ sử dụng virtualization kết hợp lazy-render nên chỉ vẽ những trang đang nhìn thấy trong khung cuộn, và quá trình tách chạy trong Web Worker có nút Hủy."
+        }
+      ]
+    }
   }
 }

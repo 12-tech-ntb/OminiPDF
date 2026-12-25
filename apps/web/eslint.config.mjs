@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Self-hosted minified pdfjs-dist worker asset:
+    "public/pdf.worker.min.mjs",
   ]),
 ]);
 

@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { LOCALE_STORAGE_KEY, SUPPORTED_LOCALES, type Locale } from "@/lib/i18n";
+import { usePathname } from "next/navigation";
+import {
+  getLocalizedPath,
+  LOCALE_STORAGE_KEY,
+  SUPPORTED_LOCALES,
+  type Locale,
+} from "@/lib/i18n";
 
 interface LanguageSwitcherProps {
   currentLocale: Locale;
@@ -12,6 +18,8 @@ export function LanguageSwitcher({
   currentLocale,
   label,
 }: LanguageSwitcherProps) {
+  const pathname = usePathname() || `/${currentLocale}`;
+
   const handleSelect = (locale: Locale) => {
     try {
       window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
@@ -24,20 +32,22 @@ export function LanguageSwitcher({
     <div
       role="group"
       aria-label={label}
-      className="inline-flex items-center rounded-md border border-zinc-200 bg-zinc-50 p-0.5 text-xs font-semibold dark:border-zinc-800 dark:bg-zinc-900"
+      className="inline-flex items-center rounded-lg border border-gray-200 bg-[#f1f3f7] p-0.5 text-xs font-bold"
     >
       {SUPPORTED_LOCALES.map((locale) => {
         const isActive = locale === currentLocale;
+        const targetHref = getLocalizedPath(pathname, locale);
+
         return (
           <Link
             key={locale}
-            href={`/${locale}`}
+            href={targetHref}
             onClick={() => handleSelect(locale)}
             aria-current={isActive ? "page" : undefined}
-            className={`rounded px-2.5 py-1 uppercase transition-colors ${
+            className={`rounded-md px-2.5 py-1 uppercase transition-colors ${
               isActive
-                ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
-                : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                ? "bg-[#e5322d] text-white shadow-xs"
+                : "text-[#475569] hover:text-[#16161a]"
             }`}
           >
             {locale}

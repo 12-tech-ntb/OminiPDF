@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CORE_VERSION } from "@omnipdf/core";
@@ -6,6 +7,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { LocaleSync } from "@/components/LocaleSync";
 import {
   getDictionary,
+  getSplitToolPath,
   isValidLocale,
   SUPPORTED_LOCALES,
 } from "@/lib/i18n";
@@ -61,28 +63,50 @@ export default async function LocaleLayout({
   }
 
   const dict = getDictionary(locale);
+  const splitHref = getSplitToolPath(locale);
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-[#f5f5fa] text-[#16161a]">
       <LocaleSync locale={locale} />
-      <header className="border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <Link
-            href={`/${locale}`}
-            className="text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100"
-          >
-            {dict.brand.name}
-          </Link>
+      <header className="sticky top-0 z-30 h-16 border-b border-gray-200 bg-white shadow-xs">
+        <div className="mx-auto flex h-full w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+          <div className="flex items-center gap-8">
+            <Link
+              href={`/${locale}`}
+              className="flex shrink-0 items-center gap-2.5 text-xl font-extrabold tracking-tight text-[#16161a]"
+            >
+              <Image
+                src="/logo.png"
+                alt="OmniPDF"
+                width={34}
+                height={34}
+                className="h-8 w-8 object-contain sm:h-9 sm:w-9"
+                priority
+              />
+              <span>{dict.brand.name}</span>
+            </Link>
 
-          <nav
-            aria-label={dict.nav.primaryLabel}
-            className="hidden items-center gap-6 text-sm font-medium text-zinc-600 md:flex dark:text-zinc-400"
-          >
-            <span>{dict.nav.compress}</span>
-            <span>{dict.nav.split}</span>
-            <span>{dict.nav.imagesToPdf}</span>
-            <span>{dict.nav.edit}</span>
-          </nav>
+            <nav
+              aria-label={dict.nav.primaryLabel}
+              className="hidden items-center gap-5 text-xs font-bold uppercase tracking-wide md:flex"
+            >
+              <span className="cursor-default text-[#94a3b8]">
+                {dict.nav.compress}
+              </span>
+              <Link
+                href={splitHref}
+                className="rounded-md px-2 py-1.5 text-[#16161a] transition-colors hover:bg-[#fef2f2] hover:text-[#e5322d]"
+              >
+                {dict.nav.split}
+              </Link>
+              <span className="cursor-default text-[#94a3b8]">
+                {dict.nav.imagesToPdf}
+              </span>
+              <span className="cursor-default text-[#94a3b8]">
+                {dict.nav.edit}
+              </span>
+            </nav>
+          </div>
 
           <LanguageSwitcher
             currentLocale={locale}
@@ -93,10 +117,10 @@ export default async function LocaleLayout({
 
       <main className="flex-1">{children}</main>
 
-      <footer className="border-t border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-zinc-600 sm:flex-row sm:items-center sm:justify-between sm:px-6 dark:text-zinc-400">
+      <footer className="border-t border-gray-200 bg-white">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-[#64748b] sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>{dict.footer.privacyNote}</p>
-          <p className="shrink-0 font-mono">
+          <p className="shrink-0 font-mono text-[#64748b]">
             {dict.brand.name} Core v{CORE_VERSION}
           </p>
         </div>
