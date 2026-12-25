@@ -1,0 +1,67 @@
+{
+  "metadata": {
+    "title": "OmniPDF — Free Client-Side PDF Tools",
+    "description": "Compress, split, convert images to PDF, and edit PDFs directly in your browser. Zero upload — your files never leave your device."
+  },
+  "brand": {
+    "name": "OmniPDF",
+    "tagline": "Free PDF tools — your files never leave your device.",
+    "privacyBadge": "100% Client-Side • Zero Upload"
+  },
+  "nav": {
+    "compress": "Compress",
+    "split": "Split",
+    "imagesToPdf": "Images → PDF",
+    "edit": "Edit PDF",
+    "donate": "Donate",
+    "switchLanguage": "Switch language",
+    "primaryLabel": "Primary navigation"
+  },
+  "home": {
+    "heroTitle": "Free PDF tools — your files never leave your device",
+    "heroSubtitle": "Everything runs locally inside your browser using WebAssembly and Web Workers. No account, no watermark, no server uploads.",
+    "comingSoon": "Planned",
+    "coreReady": "Core ready",
+    "tools": {
+      "compress": {
+        "title": "Compress PDF",
+        "description": "Reduce PDF file size locally with three compression levels.",
+        "slug": "compress-pdf",
+        "status": "Planned"
+      },
+      "split": {
+        "title": "Split PDF",
+        "description": "Extract page ranges like \"1-3, 5\" or split every page into a ZIP archive.",
+        "slug": "split-pdf",
+        "status": "Core ready"
+      },
+      "imagesToPdf": {
+        "title": "Images to PDF",
+        "description": "Combine JPG, PNG, and WebP images into a PDF with batch processing.",
+        "slug": "images-to-pdf",
+        "status": "Planned"
+      },
+      "edit": {
+        "title": "Edit PDF",
+        "description": "Add text, images, signatures, highlights, and shapes right in your browser.",
+        "slug": "edit-pdf",
+        "status": "Planned"
+      }
+    }
+  },
+  "footer": {
+    "privacyNote": "All PDF processing happens strictly on your device. No file data is sent over the network.",
+    "privacyPolicy": "Privacy Policy",
+    "terms": "Terms"
+  },
+  "errors": {
+    "INVALID_FORMAT": "Invalid file format. Please select a valid PDF file.",
+    "CORRUPTED": "Unable to read this file. It may be empty or corrupted.",
+    "PASSWORD_REQUIRED": "This PDF is password-protected. Please enter the password to continue.",
+    "WRONG_PASSWORD": "Incorrect password. Please try again.",
+    "OUT_OF_MEMORY": "Not enough memory to complete this operation. Try reducing file size or splitting into smaller parts.",
+    "CANCELLED": "The operation was cancelled.",
+    "INVALID_PAGE_RANGE": "Invalid page range. Use numbers or ranges like \"1-3, 5\" within the document page count.",
+    "NO_PAGES_SELECTED": "No pages selected. Enter a page range or select at least one page."
+  }
+}

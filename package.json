@@ -1,0 +1,25 @@
+{
+  "name": "omnipdf",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "pnpm --filter ./packages/core test",
+    "test:core": "pnpm --filter ./packages/core test",
+    "typecheck:core": "pnpm --filter ./packages/core typecheck",
+    "build:web": "pnpm --filter ./apps/web build",
+    "build:extension": "pnpm --filter ./apps/extension build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.30.1",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.30.1",
+  "type": "module"
+}
