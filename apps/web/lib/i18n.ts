@@ -11,7 +11,13 @@ export const TOOL_SLUGS = {
     en: "split-pdf",
     vi: "cat-pdf",
   },
+  imagesToPdf: {
+    en: "images-to-pdf",
+    vi: "anh-sang-pdf",
+  },
 } as const;
+
+export type ToolKind = "split" | "images-to-pdf";
 
 export type Dictionary = typeof en;
 
@@ -72,8 +78,32 @@ export function getSplitToolPath(locale: Locale): string {
   return `/${locale}/${TOOL_SLUGS.split[locale]}`;
 }
 
+export function getImagesToPdfToolPath(locale: Locale): string {
+  return `/${locale}/${TOOL_SLUGS.imagesToPdf[locale]}`;
+}
+
 export function isSplitToolSlug(locale: Locale, slug: string): boolean {
   return TOOL_SLUGS.split[locale] === slug;
+}
+
+export function isImagesToPdfToolSlug(locale: Locale, slug: string): boolean {
+  return TOOL_SLUGS.imagesToPdf[locale] === slug;
+}
+
+export function resolveToolKind(locale: Locale, slug: string): ToolKind | null {
+  if (isSplitToolSlug(locale, slug)) {
+    return "split";
+  }
+  if (isImagesToPdfToolSlug(locale, slug)) {
+    return "images-to-pdf";
+  }
+  return null;
+}
+
+export function getToolPath(locale: Locale, kind: ToolKind): string {
+  return kind === "split"
+    ? getSplitToolPath(locale)
+    : getImagesToPdfToolPath(locale);
 }
 
 export function getLocalizedPath(pathname: string, targetLocale: Locale): string {
@@ -81,13 +111,11 @@ export function getLocalizedPath(pathname: string, targetLocale: Locale): string
   const currentLocale = segments[0];
   const toolSlug = segments[1];
 
-  if (
-    currentLocale &&
-    isValidLocale(currentLocale) &&
-    toolSlug &&
-    isSplitToolSlug(currentLocale, toolSlug)
-  ) {
-    return getSplitToolPath(targetLocale);
+  if (currentLocale && isValidLocale(currentLocale) && toolSlug) {
+    const kind = resolveToolKind(currentLocale, toolSlug);
+    if (kind) {
+      return getToolPath(targetLocale, kind);
+    }
   }
 
   return `/${targetLocale}`;

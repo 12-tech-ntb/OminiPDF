@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { HomeToolsCatalog } from "@/components/HomeToolsCatalog";
 import {
   getDictionary,
+  getImagesToPdfToolPath,
   getSplitToolPath,
   isValidLocale,
 } from "@/lib/i18n";
@@ -18,6 +19,7 @@ export default async function LocalizedHomePage({
 
   const dict = getDictionary(locale);
   const splitHref = getSplitToolPath(locale);
+  const imagesHref = getImagesToPdfToolPath(locale);
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
@@ -37,6 +39,7 @@ export default async function LocalizedHomePage({
         locale={locale}
         dict={dict.home}
         splitHref={splitHref}
+        imagesHref={imagesHref}
       />
     </div>
   );

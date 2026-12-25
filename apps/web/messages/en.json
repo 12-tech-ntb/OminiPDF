@@ -48,7 +48,7 @@
         "title": "Images to PDF",
         "description": "Combine JPG, PNG, and WebP images into a PDF with batch processing.",
         "slug": "images-to-pdf",
-        "status": "Coming soon"
+        "status": "Ready"
       },
       "edit": {
         "title": "Edit PDF",
@@ -72,6 +72,8 @@
     "CANCELLED": "The operation was cancelled.",
     "INVALID_PAGE_RANGE": "Invalid page range. Use numbers or ranges like \"1-3, 5\" within the document page count.",
     "NO_PAGES_SELECTED": "No pages selected. Enter a page range or select at least one page.",
+    "UNSUPPORTED_IMAGE_FORMAT": "HEIC/GIF format is not supported yet. Please convert it to JPG, PNG, or WebP.",
+    "NO_IMAGES_SELECTED": "No images selected. Please add at least one JPG, PNG, or WebP image.",
     "UNKNOWN": "Something went wrong while processing this PDF. Please try another file."
   },
   "splitPage": {
@@ -213,6 +215,143 @@
         {
           "question": "How does OmniPDF handle large 300+ page PDFs?",
           "answer": "Page thumbnails are virtualized and rendered lazily only while visible on screen, and splitting runs in a dedicated Web Worker with progress reporting and a Cancel button."
+        }
+      ]
+    }
+  },
+  "imagesToPdfPage": {
+    "metadata": {
+      "title": "Images to PDF Online Free — JPG, PNG, WebP to PDF | OmniPDF",
+      "description": "Convert JPG, PNG, and WebP images into PDF directly in your browser. Drag to reorder, rotate, adjust A4/Letter/Fit layout and margins. Zero upload, no artificial image cap."
+    },
+    "breadcrumbHome": "Home",
+    "heading": "Images to PDF",
+    "subheading": "Combine JPG, PNG, and WebP images into a single PDF (or auto-split parts for huge batches). Reorder by drag-and-drop, rotate, and customize page layout locally.",
+    "privacyBadge": "Files stay on your device",
+    "dropzone": {
+      "title": "Drop images here",
+      "subtitle": "or select JPG, PNG, or WebP files from your device. No artificial limit on image count.",
+      "button": "Select images",
+      "hint": "Supports JPG, PNG, WebP. HEIC/GIF are not supported yet. Your images are never uploaded.",
+      "dragging": "Release to add images",
+      "addMore": "Add more images",
+      "clearAll": "Clear all"
+    },
+    "toolbar": {
+      "imageCount": "{count} image(s)",
+      "totalSize": "Source: {size}",
+      "sortLabel": "Auto sort",
+      "sortNameAsc": "Name A→Z",
+      "sortNameDesc": "Name Z→A",
+      "sortDateAsc": "Oldest first",
+      "sortDateDesc": "Newest first",
+      "generatingThumbs": "Generating previews {done}/{total}..."
+    },
+    "grid": {
+      "ariaLabel": "Uploaded images grid (drag to reorder)",
+      "rotateButton": "Rotate 90° clockwise",
+      "removeButton": "Remove image",
+      "moveEarlier": "Move earlier",
+      "moveLater": "Move later",
+      "pageBadge": "Page {n}",
+      "errorBadge": "Error",
+      "loadingThumb": "Preview"
+    },
+    "options": {
+      "heading": "PDF layout options",
+      "pageSize": {
+        "label": "Page size",
+        "a4": "A4 (210 × 297 mm)",
+        "letter": "Letter (8.5 × 11 in)",
+        "fit": "Fit image size"
+      },
+      "orientation": {
+        "label": "Orientation",
+        "auto": "Auto",
+        "portrait": "Portrait",
+        "landscape": "Landscape"
+      },
+      "margin": {
+        "label": "Margin",
+        "none": "None",
+        "small": "Small",
+        "large": "Large"
+      },
+      "quality": {
+        "label": "Image quality",
+        "high": "High (best clarity)",
+        "balanced": "Balanced (recommended)",
+        "compact": "Compact (smaller file)"
+      },
+      "estimateLabel": "Estimated PDF size",
+      "budgetLabel": "Per-part RAM budget: {budget}",
+      "multiPartNotice": "Estimated output exceeds {budget}. OmniPDF will automatically split the output into part-01.pdf, part-02.pdf… to avoid running out of memory.",
+      "skipFailedLabel": "Skip unreadable/broken images instead of aborting the batch"
+    },
+    "alerts": {
+      "rejectedHeading": "Some files were skipped:",
+      "dismiss": "Dismiss",
+      "failedDuringBuild": "{count} image(s) failed during conversion and were skipped:"
+    },
+    "actions": {
+      "createPdf": "Create PDF",
+      "cancel": "Cancel",
+      "downloadPdf": "Download PDF",
+      "downloadAllZip": "Download all parts (ZIP)",
+      "downloadPart": "Download",
+      "adjustImages": "Adjust images & layout",
+      "startOver": "Convert another batch"
+    },
+    "progress": {
+      "title": "Creating PDF locally...",
+      "preparing": "Preparing image worker...",
+      "processing": "Processing image {done} / {total}",
+      "packaging": "Finalizing PDF parts..."
+    },
+    "result": {
+      "title": "PDF created successfully",
+      "subtitle": "Your PDF is ready to download immediately. Your original images were never uploaded or modified.",
+      "multiPartSubtitle": "To keep browser memory safe, your PDF was split into {count} parts. Download all as a ZIP or grab individual parts below.",
+      "totalPages": "Total pages",
+      "partsCreated": "PDF parts",
+      "outputSize": "Total output size",
+      "skippedCount": "Skipped images",
+      "partsListHeading": "Generated PDF parts",
+      "partPages": "{count} page(s)"
+    },
+    "seo": {
+      "howToTitle": "How to convert images to PDF in your browser",
+      "steps": [
+        {
+          "title": "Select JPG, PNG, or WebP images",
+          "description": "Drag and drop as many photos or scans as you need. Only small previews are decoded initially to save memory."
+        },
+        {
+          "title": "Reorder, rotate, and pick page layout",
+          "description": "Drag images into order (or natural-sort by filename), rotate 90°, and choose A4, Letter, or Fit with margins and quality."
+        },
+        {
+          "title": "Download PDF instantly",
+          "description": "A dedicated Web Worker processes images sequentially in batches, freeing memory after every image and returning your PDF immediately."
+        }
+      ],
+      "faqTitle": "Frequently asked questions",
+      "faqs": [
+        {
+          "question": "Is there a maximum number of images I can convert?",
+          "answer": "OmniPDF imposes no artificial image limit. Images are decoded one by one inside a Web Worker with Bitmap cleanup after each image, and large outputs automatically split into part-01.pdf, part-02.pdf… to stay within device memory."
+        },
+        {
+          "question": "Which image formats are supported?",
+          "answer": "JPG/JPEG, PNG, and WebP are fully supported with extension, MIME, and magic-byte validation. HEIC and GIF are not supported yet — please convert them to JPG or PNG first."
+        },
+        {
+          "question": "Does it preserve phone photo orientation (EXIF)?",
+          "answer": "Yes. OmniPDF decodes images with imageOrientation: 'from-image', so sideways smartphone photos are automatically upright before any manual rotation."
+        },
+        {
+          "question": "What happens if one image in a large batch is corrupted?",
+          "answer": "Enable \"Skip unreadable/broken images\" (on by default). Bad files are flagged cleanly and skipped so the rest of your PDF finishes without interruption."
         }
       ]
     }

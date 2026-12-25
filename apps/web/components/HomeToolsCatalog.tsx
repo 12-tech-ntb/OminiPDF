@@ -10,6 +10,7 @@ interface HomeToolsCatalogProps {
   locale: Locale;
   dict: Dictionary["home"];
   splitHref: string;
+  imagesHref: string;
 }
 
 function SplitIcon() {
@@ -94,6 +95,7 @@ export function HomeToolsCatalog({
   locale,
   dict,
   splitHref,
+  imagesHref,
 }: HomeToolsCatalogProps) {
   const [activeCategory, setActiveCategory] = useState<ToolCategory>("all");
 
@@ -128,10 +130,10 @@ export function HomeToolsCatalog({
       key: "imagesToPdf",
       category: "convert" as const,
       tool: dict.tools.imagesToPdf,
-      href: null as string | null,
+      href: imagesHref,
       iconBg: "#f59e0b",
       icon: <ImagesIcon />,
-      isReady: false,
+      isReady: true,
     },
     {
       key: "edit",

@@ -48,7 +48,7 @@
         "title": "Ảnh sang PDF",
         "description": "Ghép ảnh JPG, PNG, WebP thành PDF với cơ chế xử lý theo lô.",
         "slug": "anh-sang-pdf",
-        "status": "Sắp ra mắt"
+        "status": "Sẵn sàng"
       },
       "edit": {
         "title": "Chỉnh sửa PDF",
@@ -72,6 +72,8 @@
     "CANCELLED": "Thao tác đã bị hủy.",
     "INVALID_PAGE_RANGE": "Khoảng trang không hợp lệ. Hãy nhập số hoặc khoảng như \"1-3, 5\" trong tổng số trang.",
     "NO_PAGES_SELECTED": "Chưa chọn trang nào. Vui lòng nhập khoảng trang hoặc chọn ít nhất 1 trang.",
+    "UNSUPPORTED_IMAGE_FORMAT": "Định dạng HEIC/GIF chưa được hỗ trợ. Vui lòng chuyển ảnh sang JPG, PNG hoặc WebP.",
+    "NO_IMAGES_SELECTED": "Chưa có ảnh nào được chọn. Vui lòng thêm ít nhất 1 ảnh JPG, PNG hoặc WebP.",
     "UNKNOWN": "Đã xảy ra lỗi khi xử lý tệp PDF. Vui lòng thử tệp khác."
   },
   "splitPage": {
@@ -213,6 +215,143 @@
         {
           "question": "Tệp PDF 300+ trang có bị đơ khi cuộn không?",
           "answer": "Lưới ảnh thu nhỏ sử dụng virtualization kết hợp lazy-render nên chỉ vẽ những trang đang nhìn thấy trong khung cuộn, và quá trình tách chạy trong Web Worker có nút Hủy."
+        }
+      ]
+    }
+  },
+  "imagesToPdfPage": {
+    "metadata": {
+      "title": "Chuyển ảnh sang PDF miễn phí — JPG, PNG, WebP sang PDF | OmniPDF",
+      "description": "Ghép ảnh JPG, PNG, WebP thành PDF trực tiếp trên trình duyệt. Kéo-thả sắp xếp, xoay ảnh, tùy chỉnh khổ A4/Letter/Fit, lề và chất lượng. Không giới hạn số ảnh nhân tạo, 0 tải lên máy chủ."
+    },
+    "breadcrumbHome": "Trang chủ",
+    "heading": "Ảnh sang PDF",
+    "subheading": "Ghép ảnh JPG, PNG, WebP thành tệp PDF (tự động chia phần khi vượt ngưỡng bộ nhớ). Kéo-thả sắp xếp, xoay ảnh và tùy chỉnh khổ giấy ngay trên thiết bị.",
+    "privacyBadge": "Tệp không rời khỏi thiết bị",
+    "dropzone": {
+      "title": "Kéo và thả ảnh vào đây",
+      "subtitle": "hoặc chọn nhiều tệp JPG, PNG, WebP từ thiết bị. Không đặt giới hạn nhân tạo về số lượng ảnh.",
+      "button": "Chọn tệp ảnh",
+      "hint": "Hỗ trợ JPG, PNG, WebP. Chưa hỗ trợ HEIC/GIF. Ảnh của bạn không bao giờ được tải lên máy chủ.",
+      "dragging": "Thả tệp để thêm ảnh",
+      "addMore": "Thêm ảnh",
+      "clearAll": "Xóa tất cả"
+    },
+    "toolbar": {
+      "imageCount": "{count} ảnh",
+      "totalSize": "Nguồn: {size}",
+      "sortLabel": "Sắp xếp tự động",
+      "sortNameAsc": "Tên A→Z",
+      "sortNameDesc": "Tên Z→A",
+      "sortDateAsc": "Cũ nhất trước",
+      "sortDateDesc": "Mới nhất trước",
+      "generatingThumbs": "Đang tạo xem trước {done}/{total}..."
+    },
+    "grid": {
+      "ariaLabel": "Lưới ảnh đã chọn (kéo-thả để đổi thứ tự)",
+      "rotateButton": "Xoay 90° theo chiều kim đồng hồ",
+      "removeButton": "Xóa ảnh",
+      "moveEarlier": "Di chuyển lên trước",
+      "moveLater": "Di chuyển xuống sau",
+      "pageBadge": "Trang {n}",
+      "errorBadge": "Lỗi",
+      "loadingThumb": "Đang tạo"
+    },
+    "options": {
+      "heading": "Tùy chọn bố cục PDF",
+      "pageSize": {
+        "label": "Khổ giấy",
+        "a4": "A4 (210 × 297 mm)",
+        "letter": "Letter (8.5 × 11 in)",
+        "fit": "Vừa theo ảnh (Fit)"
+      },
+      "orientation": {
+        "label": "Hướng trang",
+        "auto": "Tự động",
+        "portrait": "Dọc (Portrait)",
+        "landscape": "Ngang (Landscape)"
+      },
+      "margin": {
+        "label": "Lề trang",
+        "none": "Không lề",
+        "small": "Lề nhỏ",
+        "large": "Lề lớn"
+      },
+      "quality": {
+        "label": "Chất lượng ảnh",
+        "high": "Cao (nét nhất)",
+        "balanced": "Cân bằng (khuyến nghị)",
+        "compact": "Gọn nhẹ (giảm dung lượng)"
+      },
+      "estimateLabel": "Dung lượng PDF ước tính",
+      "budgetLabel": "Ngân sách RAM mỗi phần: {budget}",
+      "multiPartNotice": "Ước tính vượt ngưỡng {budget}. OmniPDF sẽ tự động chia thành part-01.pdf, part-02.pdf… để tránh tràn RAM trình duyệt.",
+      "skipFailedLabel": "Bỏ qua ảnh lỗi thay vì hủy cả lô"
+    },
+    "alerts": {
+      "rejectedHeading": "Một số tệp đã bị từ chối:",
+      "dismiss": "Đóng",
+      "failedDuringBuild": "Đã bỏ qua {count} ảnh lỗi trong quá trình tạo PDF:"
+    },
+    "actions": {
+      "createPdf": "Tạo PDF",
+      "cancel": "Hủy",
+      "downloadPdf": "Tải xuống PDF",
+      "downloadAllZip": "Tải tất cả các phần (ZIP)",
+      "downloadPart": "Tải phần này",
+      "adjustImages": "Chỉnh lại ảnh & bố cục",
+      "startOver": "Tạo lô ảnh khác"
+    },
+    "progress": {
+      "title": "Đang tạo PDF cục bộ...",
+      "preparing": "Đang khởi tạo luồng xử lý ảnh...",
+      "processing": "Đang xử lý ảnh {done} / {total}",
+      "packaging": "Đang đóng gói các phần PDF..."
+    },
+    "result": {
+      "title": "Tạo PDF hoàn tất",
+      "subtitle": "Tệp PDF đã sẵn sàng tải xuống ngay lập tức. Ảnh gốc của bạn không bị thay đổi hay gửi qua mạng.",
+      "multiPartSubtitle": "Để bảo vệ RAM trình duyệt, kết quả đã được chia thành {count} phần. Bạn có thể tải gộp ZIP hoặc tải riêng từng phần bên dưới.",
+      "totalPages": "Tổng số trang",
+      "partsCreated": "Số phần PDF",
+      "outputSize": "Tổng dung lượng",
+      "skippedCount": "Ảnh lỗi đã bỏ qua",
+      "partsListHeading": "Danh sách các phần PDF",
+      "partPages": "{count} trang"
+    },
+    "seo": {
+      "howToTitle": "Cách ghép ảnh sang PDF ngay trên trình duyệt",
+      "steps": [
+        {
+          "title": "Chọn ảnh JPG, PNG hoặc WebP",
+          "description": "Kéo-thả hoặc chọn nhiều ảnh tùy thích. Hệ thống chỉ tạo thumbnail nhỏ theo lô để tiết kiệm RAM."
+        },
+        {
+          "title": "Sắp xếp, xoay ảnh và chọn bố cục",
+          "description": "Kéo-thả đổi thứ tự (hoặc sắp xếp tự nhiên theo tên/ngày), xoay 90°, chọn khổ A4, Letter hoặc Fit kèm lề và chất lượng."
+        },
+        {
+          "title": "Tải PDF tức thì",
+          "description": "Web Worker giải mã tuần tự từng ảnh, giải phóng ImageBitmap ngay lập tức và trả về nút tải xuống không chờ đợi."
+        }
+      ],
+      "faqTitle": "Câu hỏi thường gặp",
+      "faqs": [
+        {
+          "question": "Có giới hạn số lượng ảnh khi chuyển sang PDF không?",
+          "answer": "OmniPDF không đặt giới hạn nhân tạo về số lượng ảnh. Ảnh được giải mã lần lượt trong Web Worker, đóng bitmap ngay sau mỗi ảnh và tự động chia thành part-01.pdf, part-02.pdf… khi vượt ngân sách bộ nhớ thiết bị."
+        },
+        {
+          "question": "Hỗ trợ những định dạng ảnh nào?",
+          "answer": "Hỗ trợ JPG/JPEG, PNG và WebP (kiểm tra cả phần mở rộng, MIME và magic bytes). HEIC và GIF chưa được hỗ trợ — vui lòng chuyển sang JPG hoặc PNG trước."
+        },
+        {
+          "question": "Ảnh chụp từ điện thoại có bị xoay ngược không?",
+          "answer": "Không. Hệ thống dùng imageOrientation: 'from-image' để tự động chuẩn hóa hướng EXIF trước khi áp dụng góc xoay thủ công."
+        },
+        {
+          "question": "Nếu một vài ảnh bị hỏng trong lô lớn thì sao?",
+          "answer": "Với tùy chọn \"Bỏ qua ảnh lỗi\" (bật mặc định), OmniPDF sẽ đánh dấu các ảnh lỗi và vẫn tạo xong PDF từ những ảnh hợp lệ còn lại."
         }
       ]
     }

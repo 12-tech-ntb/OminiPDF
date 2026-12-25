@@ -7,6 +7,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { LocaleSync } from "@/components/LocaleSync";
 import {
   getDictionary,
+  getImagesToPdfToolPath,
   getSplitToolPath,
   isValidLocale,
   SUPPORTED_LOCALES,
@@ -64,6 +65,7 @@ export default async function LocaleLayout({
 
   const dict = getDictionary(locale);
   const splitHref = getSplitToolPath(locale);
+  const imagesHref = getImagesToPdfToolPath(locale);
 
   return (
     <div className="flex min-h-screen flex-col bg-[#f5f5fa] text-[#16161a]">
@@ -99,9 +101,12 @@ export default async function LocaleLayout({
               >
                 {dict.nav.split}
               </Link>
-              <span className="cursor-default text-[#94a3b8]">
+              <Link
+                href={imagesHref}
+                className="rounded-md px-2 py-1.5 text-[#16161a] transition-colors hover:bg-[#fef2f2] hover:text-[#e5322d]"
+              >
                 {dict.nav.imagesToPdf}
-              </span>
+              </Link>
               <span className="cursor-default text-[#94a3b8]">
                 {dict.nav.edit}
               </span>
