@@ -18,6 +18,12 @@ interface QueuedRenderJob {
   abort: () => void;
 }
 
+export interface RasterizedPageBuffer {
+  jpegBuffer: ArrayBuffer;
+  pageWidth: number;
+  pageHeight: number;
+}
+
 export interface PdfRenderHandle {
   pageCount: number;
   renderThumbnail: (
@@ -26,6 +32,12 @@ export interface PdfRenderHandle {
     targetWidth: number,
     signal: AbortSignal,
   ) => Promise<void>;
+  rasterizePageToJpeg: (
+    pageNumber: number,
+    dpi: number,
+    quality: number,
+    signal: AbortSignal,
+  ) => Promise<RasterizedPageBuffer>;
   destroy: () => Promise<void>;
 }
 
@@ -216,9 +228,78 @@ export async function openPdfForThumbnails(
     }
   };
 
+  const rasterizePageToJpeg = async (
+    pageNumber: number,
+    dpi: number,
+    quality: number,
+    signal: AbortSignal,
+  ): Promise<RasterizedPageBuffer> => {
+    if (destroyed || signal.aborted) {
+      throw new CoreError("CANCELLED", "Operation was cancelled.");
+    }
+
+    const page = await doc.getPage(pageNumber);
+    const canvas = document.createElement("canvas");
+    let activeTask: RenderTask | null = null;
+
+    const onAbort = () => {
+      try {
+        activeTask?.cancel();
+      } catch {
+        // Ignore cancellation errors if already completed.
+      }
+    };
+    signal.addEventListener("abort", onAbort, { once: true });
+
+    try {
+      const baseViewport = page.getViewport({ scale: 1 });
+      const scale = dpi / 72;
+      const viewport = page.getViewport({ scale });
+
+      canvas.width = Math.max(1, Math.floor(viewport.width));
+      canvas.height = Math.max(1, Math.floor(viewport.height));
+
+      activeTask = page.render({
+        canvas,
+        viewport,
+        background: "#ffffff",
+      });
+      await activeTask.promise;
+
+      if (destroyed || signal.aborted) {
+        throw new CoreError("CANCELLED", "Operation was cancelled.");
+      }
+
+      const blob = await new Promise<Blob | null>((resolve) => {
+        canvas.toBlob((result) => resolve(result), "image/jpeg", quality);
+      });
+      if (!blob) {
+        throw new CoreError("CORRUPTED", "Failed to rasterize PDF page.");
+      }
+
+      return {
+        jpegBuffer: await blob.arrayBuffer(),
+        pageWidth: baseViewport.width,
+        pageHeight: baseViewport.height,
+      };
+    } catch (error) {
+      if (signal.aborted || destroyed) {
+        throw new CoreError("CANCELLED", "Operation was cancelled.");
+      }
+      throw mapPdfJsError(error);
+    } finally {
+      signal.removeEventListener("abort", onAbort);
+      activeTask = null;
+      canvas.width = 0;
+      canvas.height = 0;
+      page.cleanup();
+    }
+  };
+
   return {
     pageCount: doc.numPages,
     renderThumbnail,
+    rasterizePageToJpeg,
     destroy,
   };
 }

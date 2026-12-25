@@ -9,6 +9,7 @@ type ToolCategory = "all" | "optimize" | "organize" | "convert" | "edit";
 interface HomeToolsCatalogProps {
   locale: Locale;
   dict: Dictionary["home"];
+  compressHref: string;
   splitHref: string;
   imagesHref: string;
 }
@@ -94,6 +95,7 @@ function EditIcon() {
 export function HomeToolsCatalog({
   locale,
   dict,
+  compressHref,
   splitHref,
   imagesHref,
 }: HomeToolsCatalogProps) {
@@ -121,10 +123,10 @@ export function HomeToolsCatalog({
       key: "compress",
       category: "optimize" as const,
       tool: dict.tools.compress,
-      href: null as string | null,
+      href: compressHref,
       iconBg: "#22c55e",
       icon: <CompressIcon />,
-      isReady: false,
+      isReady: true,
     },
     {
       key: "imagesToPdf",

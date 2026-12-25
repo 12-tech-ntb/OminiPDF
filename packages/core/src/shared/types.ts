@@ -143,3 +143,72 @@ export interface PagePlacement {
   width: number;
   height: number;
 }
+
+export interface CompressPdfInspection {
+  pageCount: number;
+  byteLength: number;
+  hasDigitalSignature: boolean;
+  embeddedImageCount: number;
+}
+
+export type EmbeddedImagePayload =
+  | {
+      kind: 'jpeg';
+      bytes: Uint8Array;
+      width: number;
+      height: number;
+    }
+  | {
+      kind: 'raw-pixels';
+      pixels: Uint8Array;
+      width: number;
+      height: number;
+      channels: 1 | 3;
+    };
+
+export interface RecompressedImageResult {
+  bytes: Uint8Array;
+  width: number;
+  height: number;
+  format: 'jpeg';
+}
+
+export type ImageRecompressor = (
+  payload: EmbeddedImagePayload,
+  options: { quality: number; maxEdge: number },
+) => Promise<RecompressedImageResult | null>;
+
+export interface RasterizedPage {
+  jpegBytes: Uint8Array;
+  pageWidth: number;
+  pageHeight: number;
+}
+
+export type PageRasterizer = (
+  pdfBytes: Uint8Array,
+  options: {
+    dpi: number;
+    quality: number;
+    signal?: AbortSignal;
+    onProgress?: (done: number, total: number) => void;
+  },
+) => Promise<RasterizedPage[]>;
+
+export interface CompressPdfOptions extends JobOptions {
+  imageRecompressor?: ImageRecompressor;
+  pageRasterizer?: PageRasterizer;
+  preRasterizedPages?: readonly RasterizedPage[];
+  stripMetadata?: boolean;
+}
+
+export interface CompressPdfResult {
+  pdf: Uint8Array;
+  level: CompressLevel;
+  originalSize: number;
+  compressedSize: number;
+  /** 0..100, never negative (0 when alreadyOptimized is true). */
+  reductionPercent: number;
+  alreadyOptimized: boolean;
+  pageCount: number;
+  imagesRecompressed: number;
+}

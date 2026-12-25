@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CompressPdfWorkspace } from "@/components/compress/CompressPdfWorkspace";
 import { ImagesToPdfWorkspace } from "@/components/images-to-pdf/ImagesToPdfWorkspace";
 import { AdSlotPlaceholder } from "@/components/split/AdSlotPlaceholder";
 import { SplitPdfWorkspace } from "@/components/split/SplitPdfWorkspace";
@@ -11,15 +12,28 @@ import {
   resolveToolKind,
   SUPPORTED_LOCALES,
   TOOL_SLUGS,
+  type Dictionary,
+  type ToolKind,
 } from "@/lib/i18n";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
   return SUPPORTED_LOCALES.flatMap((locale) => [
+    { locale, tool: TOOL_SLUGS.compress[locale] },
     { locale, tool: TOOL_SLUGS.split[locale] },
     { locale, tool: TOOL_SLUGS.imagesToPdf[locale] },
   ]);
+}
+
+function getToolDictionary(dict: Dictionary, kind: ToolKind) {
+  if (kind === "compress") {
+    return dict.compressPage;
+  }
+  if (kind === "split") {
+    return dict.splitPage;
+  }
+  return dict.imagesToPdfPage;
 }
 
 export async function generateMetadata({
@@ -38,7 +52,7 @@ export async function generateMetadata({
   }
 
   const dict = getDictionary(locale);
-  const pageDict = kind === "split" ? dict.splitPage : dict.imagesToPdfPage;
+  const pageDict = getToolDictionary(dict, kind);
 
   return {
     title: pageDict.metadata.title,
@@ -76,7 +90,7 @@ export default async function ToolPage({
   }
 
   const dict = getDictionary(locale);
-  const pageDict = kind === "split" ? dict.splitPage : dict.imagesToPdfPage;
+  const pageDict = getToolDictionary(dict, kind);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -144,7 +158,9 @@ export default async function ToolPage({
         </span>
       </header>
 
-      {kind === "split" ? (
+      {kind === "compress" ? (
+        <CompressPdfWorkspace locale={locale} dict={dict} />
+      ) : kind === "split" ? (
         <SplitPdfWorkspace locale={locale} dict={dict} />
       ) : (
         <ImagesToPdfWorkspace locale={locale} dict={dict} />

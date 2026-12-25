@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { HomeToolsCatalog } from "@/components/HomeToolsCatalog";
 import {
+  getCompressToolPath,
   getDictionary,
   getImagesToPdfToolPath,
   getSplitToolPath,
@@ -18,6 +19,7 @@ export default async function LocalizedHomePage({
   }
 
   const dict = getDictionary(locale);
+  const compressHref = getCompressToolPath(locale);
   const splitHref = getSplitToolPath(locale);
   const imagesHref = getImagesToPdfToolPath(locale);
 
@@ -38,6 +40,7 @@ export default async function LocalizedHomePage({
       <HomeToolsCatalog
         locale={locale}
         dict={dict.home}
+        compressHref={compressHref}
         splitHref={splitHref}
         imagesHref={imagesHref}
       />

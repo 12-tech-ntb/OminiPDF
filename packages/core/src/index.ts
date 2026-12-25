@@ -2,7 +2,11 @@ export const CORE_VERSION = '0.1.0';
 
 export type {
   CompressLevel,
+  CompressPdfInspection,
+  CompressPdfOptions,
+  CompressPdfResult,
   CoreErrorCode,
+  EmbeddedImagePayload,
   ExtractPdfResult,
   FailedImageInfo,
   ImageInputItem,
@@ -10,6 +14,7 @@ export type {
   ImageMimeType,
   ImageNormalizer,
   ImageQualityPreset,
+  ImageRecompressor,
   ImageRotation,
   ImagesToPdfJobOptions,
   ImagesToPdfResult,
@@ -19,8 +24,11 @@ export type {
   PageOrientation,
   PagePlacement,
   PageRange,
+  PageRasterizer,
   PageSizePreset,
   PdfPartOutput,
+  RasterizedPage,
+  RecompressedImageResult,
   SplitMode,
   SplitPdfRequest,
   SplitPdfResult,
@@ -82,3 +90,14 @@ export type {
   QualityPresetConfig,
   SortDirection,
 } from './images-to-pdf/index';
+
+export {
+  buildPdfFromRasterizedPages,
+  calculateReductionPercent,
+  compress,
+  COMPRESS_PRESETS,
+  compressPdf,
+  inspectPdfForCompression,
+  recompressImageInBrowser,
+} from './compress/index';
+export type { CompressPresetConfig } from './compress/index';

@@ -36,7 +36,7 @@
         "title": "Nén PDF",
         "description": "Giảm dung lượng PDF ngay trên trình duyệt theo 3 mức nén.",
         "slug": "nen-pdf",
-        "status": "Sắp ra mắt"
+        "status": "Sẵn sàng"
       },
       "split": {
         "title": "Cắt / Tách PDF",
@@ -352,6 +352,126 @@
         {
           "question": "Nếu một vài ảnh bị hỏng trong lô lớn thì sao?",
           "answer": "Với tùy chọn \"Bỏ qua ảnh lỗi\" (bật mặc định), OmniPDF sẽ đánh dấu các ảnh lỗi và vẫn tạo xong PDF từ những ảnh hợp lệ còn lại."
+        }
+      ]
+    }
+  },
+  "compressPage": {
+    "metadata": {
+      "title": "Nén dung lượng PDF miễn phí — Giảm dung lượng ngay trên trình duyệt | OmniPDF",
+      "description": "Giảm dung lượng PDF trực tiếp trên trình duyệt với 3 mức nén Nhẹ, Cân bằng và Tối đa. 100% riêng tư, không tải tệp lên máy chủ."
+    },
+    "breadcrumbHome": "Trang chủ",
+    "heading": "Nén dung lượng PDF",
+    "subheading": "Giảm kích thước tệp PDF ngay trên máy bạn với 3 mức nén linh hoạt. Tệp không bao giờ được tải lên máy chủ hay rời khỏi thiết bị.",
+    "privacyBadge": "Tệp không rời khỏi thiết bị",
+    "dropzone": {
+      "title": "Kéo và thả tệp PDF vào đây",
+      "subtitle": "hoặc chọn tệp từ thiết bị của bạn. Quá trình nén chạy hoàn toàn cục bộ trong trình duyệt.",
+      "button": "Chọn tệp PDF",
+      "hint": "Hỗ trợ tệp .pdf. Tệp gốc không bị ghi đè hay tải lên máy chủ.",
+      "dragging": "Thả tệp để mở PDF",
+      "changeFile": "Chọn tệp khác"
+    },
+    "loading": {
+      "title": "Đang kiểm tra tệp PDF...",
+      "subtitle": "Đang đọc số trang, ảnh nhúng và cấu trúc tài liệu cục bộ."
+    },
+    "fileBar": {
+      "pages": "{count} trang",
+      "fileSize": "Dung lượng: {size}",
+      "images": "{count} ảnh nhúng",
+      "previewLabel": "Xem trước trang đầu",
+      "previewUnavailable": "Không xem trước được"
+    },
+    "levels": {
+      "heading": "Chọn mức nén",
+      "recommended": "Khuyến nghị",
+      "light": {
+        "title": "Nhẹ",
+        "badge": "Không mất dữ liệu",
+        "description": "Tối ưu object stream, nén stream thô và loại bỏ metadata thừa. Giữ nguyên chất lượng, mức giảm nhẹ."
+      },
+      "balanced": {
+        "title": "Cân bằng",
+        "badge": "Giữ nguyên chữ",
+        "description": "Tối ưu cấu trúc cộng nén lại ảnh nhúng (~150 DPI, JPEG 0.72). Vẫn chọn và tìm kiếm được chữ."
+      },
+      "max": {
+        "title": "Tối đa",
+        "badge": "Nhẹ nhất",
+        "description": "Chuyển từng trang thành ảnh JPEG nén (~105 DPI, 0.55) rồi dựng lại PDF. Phù hợp cho tệp scan."
+      }
+    },
+    "warnings": {
+      "maxModeTitle": "Mất lớp chữ chọn/tìm kiếm",
+      "maxModeWarning": "Mức nén Tối đa sẽ chuyển từng trang thành ảnh. Chữ chọn/tìm được, liên kết và biểu mẫu tương tác sẽ không còn.",
+      "maxModeConfirm": "Tôi hiểu và muốn tiếp tục với mức nén Tối đa",
+      "digitalSignature": "Tệp PDF này có chữ ký số. Việc nén/ghi lại tệp sẽ làm chữ ký số hiện tại mất hiệu lực.",
+      "digitalSignatureConfirm": "Tôi hiểu chữ ký số sẽ mất hiệu lực",
+      "largeFileSize": "Dung lượng tệp là {size} (vượt ngưỡng khuyến nghị {threshold} cho thiết bị này). Quá trình nén có thể chậm hoặc thiếu RAM."
+    },
+    "actions": {
+      "compressButton": "Nén PDF",
+      "cancel": "Hủy",
+      "downloadPdf": "Tải xuống PDF",
+      "tryAnotherLevel": "Thử mức nén khác",
+      "compressAnother": "Nén tệp khác",
+      "retry": "Chọn tệp khác"
+    },
+    "progress": {
+      "title": "Đang nén PDF cục bộ...",
+      "preparing": "Đang khởi tạo luồng nén...",
+      "optimizing": "Đang tối ưu cấu trúc & ảnh ({done}/{total})...",
+      "rasterizing": "Đang kết xuất trang {done} / {total}...",
+      "assembling": "Đang lắp ráp tệp PDF..."
+    },
+    "result": {
+      "title": "Nén PDF hoàn tất",
+      "subtitle": "Tệp đã sẵn sàng tải xuống ngay lập tức. Tệp gốc không bị thay đổi.",
+      "alreadyOptimizedTitle": "Tệp đã được tối ưu sẵn",
+      "alreadyOptimizedSubtitle": "Không thể giảm thêm dung lượng ở mức này, vì vậy OmniPDF giữ nguyên tệp gốc để tránh làm tệp lớn hơn.",
+      "suggestStrongerLevel": "Hãy thử chọn mức Cân bằng hoặc Tối đa để giảm dung lượng mạnh hơn.",
+      "originalSize": "Trước nén",
+      "compressedSize": "Sau nén",
+      "savedLabel": "Đã giảm",
+      "pages": "Số trang",
+      "imagesOptimized": "Ảnh đã tối ưu",
+      "levelUsed": "Mức nén"
+    },
+    "seo": {
+      "howToTitle": "Cách nén dung lượng PDF ngay trên trình duyệt",
+      "steps": [
+        {
+          "title": "Mở tệp PDF cục bộ",
+          "description": "Kéo-thả hoặc chọn tệp PDF từ máy. Hệ thống kiểm tra số trang và ảnh nhúng ngay trong bộ nhớ trình duyệt."
+        },
+        {
+          "title": "Chọn mức nén phù hợp",
+          "description": "Nhẹ (giữ nguyên chất lượng), Cân bằng (giảm ảnh nhưng giữ chữ chọn được), hoặc Tối đa (nhẹ nhất cho tài liệu scan)."
+        },
+        {
+          "title": "Tải xuống tức thì",
+          "description": "Web Worker chạy nền nén tệp kèm tiến trình thật và trả nút tải ngay khi xong, không có độ trễ chờ."
+        }
+      ],
+      "faqTitle": "Câu hỏi thường gặp",
+      "faqs": [
+        {
+          "question": "Tệp PDF có bị tải lên máy chủ khi nén không?",
+          "answer": "Không. Mọi thao tác tối ưu cấu trúc, nén lại ảnh nhúng và dựng lại PDF đều diễn ra 100% trong trình duyệt của bạn."
+        },
+        {
+          "question": "Ba mức Nhẹ, Cân bằng, Tối đa khác nhau thế nào?",
+          "answer": "Nhẹ tối ưu object stream/metadata không làm thay đổi ảnh. Cân bằng nén thêm ảnh nhúng nhưng vẫn giữ lớp chữ chọn được. Tối đa chuyển trang sang JPEG nén để đạt dung lượng nhỏ nhất."
+        },
+        {
+          "question": "Vì sao hệ thống báo \"Tệp đã được tối ưu sẵn\"?",
+          "answer": "Một số tệp thuần chữ hoặc đã nén kỹ từ trước khó giảm thêm ở mức Nhẹ/Cân bằng. OmniPDF không bao giờ trả tệp lớn hơn tệp gốc mà giữ nguyên bản gốc và gợi ý mức nén mạnh hơn."
+        },
+        {
+          "question": "Có thể đổi mức nén mà không cần chọn lại tệp không?",
+          "answer": "Có. Bấm \"Thử mức nén khác\" sẽ luôn nén lại từ tệp GỐC trong RAM, không nén chồng làm giảm chất lượng."
         }
       ]
     }

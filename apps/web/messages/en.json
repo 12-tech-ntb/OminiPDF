@@ -36,7 +36,7 @@
         "title": "Compress PDF",
         "description": "Reduce PDF file size locally with three compression levels.",
         "slug": "compress-pdf",
-        "status": "Coming soon"
+        "status": "Ready"
       },
       "split": {
         "title": "Split PDF",
@@ -352,6 +352,126 @@
         {
           "question": "What happens if one image in a large batch is corrupted?",
           "answer": "Enable \"Skip unreadable/broken images\" (on by default). Bad files are flagged cleanly and skipped so the rest of your PDF finishes without interruption."
+        }
+      ]
+    }
+  },
+  "compressPage": {
+    "metadata": {
+      "title": "Compress PDF Online Free — Reduce File Size Locally | OmniPDF",
+      "description": "Reduce PDF file size directly in your browser with Light, Balanced, and Max compression levels. 100% private, zero uploads — your documents never leave your device."
+    },
+    "breadcrumbHome": "Home",
+    "heading": "Compress PDF",
+    "subheading": "Shrink PDF file size right in your browser while choosing the balance between quality and file weight. Zero uploads — your PDF never leaves your device.",
+    "privacyBadge": "Files stay on your device",
+    "dropzone": {
+      "title": "Drop a PDF file here",
+      "subtitle": "or select a file from your device. Compression runs locally inside your browser.",
+      "button": "Select PDF file",
+      "hint": "Supports .pdf files. Original file is never modified or uploaded.",
+      "dragging": "Release to open this PDF",
+      "changeFile": "Choose another file"
+    },
+    "loading": {
+      "title": "Inspecting PDF file...",
+      "subtitle": "Checking page count, embedded images, and document structure locally."
+    },
+    "fileBar": {
+      "pages": "{count} page(s)",
+      "fileSize": "Size: {size}",
+      "images": "{count} embedded image(s)",
+      "previewLabel": "First page preview",
+      "previewUnavailable": "Preview unavailable"
+    },
+    "levels": {
+      "heading": "Compression level",
+      "recommended": "Recommended",
+      "light": {
+        "title": "Light",
+        "badge": "Lossless structure",
+        "description": "Optimizes PDF object streams, compresses raw streams, and removes redundant metadata. Best quality, smallest reduction."
+      },
+      "balanced": {
+        "title": "Balanced",
+        "badge": "Text preserved",
+        "description": "Runs structural optimization plus recompresses embedded images (~150 DPI, JPEG 0.72). Keeps text selectable."
+      },
+      "max": {
+        "title": "Max",
+        "badge": "Smallest size",
+        "description": "Renders every page into compressed JPEG (~105 DPI, 0.55) and rebuilds the PDF. Ideal for scanned documents."
+      }
+    },
+    "warnings": {
+      "maxModeTitle": "Text layer will be flattened",
+      "maxModeWarning": "Max compression turns every page into an image. Selectable/searchable text, links, and interactive forms will be lost.",
+      "maxModeConfirm": "I understand and want to continue with Max compression",
+      "digitalSignature": "This PDF contains a digital signature. Rewriting the file will invalidate the existing signature.",
+      "digitalSignatureConfirm": "I understand that the digital signature will become invalid",
+      "largeFileSize": "This file is {size} (above the recommended {threshold} threshold for this device). Compression may be slower or run out of memory."
+    },
+    "actions": {
+      "compressButton": "Compress PDF",
+      "cancel": "Cancel",
+      "downloadPdf": "Download PDF",
+      "tryAnotherLevel": "Try another level",
+      "compressAnother": "Compress another file",
+      "retry": "Try another file"
+    },
+    "progress": {
+      "title": "Compressing PDF locally...",
+      "preparing": "Preparing compression worker...",
+      "optimizing": "Optimizing structure & images ({done}/{total})...",
+      "rasterizing": "Rendering page {done} / {total}...",
+      "assembling": "Assembling final PDF..."
+    },
+    "result": {
+      "title": "Compression complete",
+      "subtitle": "Your compressed PDF is ready to download immediately. The original file was not changed.",
+      "alreadyOptimizedTitle": "This PDF is already optimized",
+      "alreadyOptimizedSubtitle": "No further size reduction was achieved at this level, so we kept your original file without making it larger.",
+      "suggestStrongerLevel": "Try switching to Balanced or Max compression for a smaller file size.",
+      "originalSize": "Original",
+      "compressedSize": "Compressed",
+      "savedLabel": "Saved",
+      "pages": "Pages",
+      "imagesOptimized": "Images optimized",
+      "levelUsed": "Level"
+    },
+    "seo": {
+      "howToTitle": "How to compress a PDF in your browser",
+      "steps": [
+        {
+          "title": "Open your PDF locally",
+          "description": "Drop your PDF or pick one from your device. OmniPDF inspects page count and embedded images directly in memory."
+        },
+        {
+          "title": "Choose a compression level",
+          "description": "Pick Light for lossless cleanup, Balanced to shrink images while keeping selectable text, or Max for the smallest scan output."
+        },
+        {
+          "title": "Download immediately",
+          "description": "A Web Worker compresses your file locally with live progress and returns your download link with zero waiting."
+        }
+      ],
+      "faqTitle": "Frequently asked questions",
+      "faqs": [
+        {
+          "question": "Does OmniPDF upload my PDF to compress it?",
+          "answer": "Never. All structural optimization, embedded image recompression, and optional page rasterization happen strictly inside your browser."
+        },
+        {
+          "question": "What is the difference between Light, Balanced, and Max?",
+          "answer": "Light cleans redundant metadata and compresses raw/object streams without changing images. Balanced also recompresses embedded photos while keeping text selectable. Max converts pages to compressed JPEG images for the smallest size."
+        },
+        {
+          "question": "Why did my file show \"already optimized\"?",
+          "answer": "Some text-only or previously compressed PDFs cannot be shrunk further at Light or Balanced levels. OmniPDF never returns a larger file — it keeps your original bytes and suggests trying a stronger level."
+        },
+        {
+          "question": "Can I switch compression levels without re-uploading?",
+          "answer": "Yes. Clicking \"Try another level\" always recompresses from your original in-memory PDF so quality never degrades from double compression."
         }
       ]
     }

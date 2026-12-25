@@ -6,6 +6,7 @@ import { CORE_VERSION } from "@omnipdf/core";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { LocaleSync } from "@/components/LocaleSync";
 import {
+  getCompressToolPath,
   getDictionary,
   getImagesToPdfToolPath,
   getSplitToolPath,
@@ -64,6 +65,7 @@ export default async function LocaleLayout({
   }
 
   const dict = getDictionary(locale);
+  const compressHref = getCompressToolPath(locale);
   const splitHref = getSplitToolPath(locale);
   const imagesHref = getImagesToPdfToolPath(locale);
 
@@ -92,9 +94,12 @@ export default async function LocaleLayout({
               aria-label={dict.nav.primaryLabel}
               className="hidden items-center gap-5 text-xs font-bold uppercase tracking-wide md:flex"
             >
-              <span className="cursor-default text-[#94a3b8]">
+              <Link
+                href={compressHref}
+                className="rounded-md px-2 py-1.5 text-[#16161a] transition-colors hover:bg-[#fef2f2] hover:text-[#e5322d]"
+              >
                 {dict.nav.compress}
-              </span>
+              </Link>
               <Link
                 href={splitHref}
                 className="rounded-md px-2 py-1.5 text-[#16161a] transition-colors hover:bg-[#fef2f2] hover:text-[#e5322d]"
